@@ -6,16 +6,20 @@
   <title>Feliz Navidad, Joseph</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #fbf7f0;
-      --wine: #8e1d2c;
+      --paper: #fffdf9;
+      --wine: #8f1d2c;
+      --wine-deep: #64111d;
       --forest: #1f4d2b;
-      --gold: #d4a64a;
-      --sky-top: #9cc5e8;
-      --sky-bot: #eef6fc;
-      --ink: #382722;
+      --pine: #2f6b3e;
+      --gold: #d6a648;
+      --sky-top: #8cbce6;
+      --sky-mid: #cfe6f7;
+      --sky-bot: #f3f8fc;
+      --ink: #382621;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +28,7 @@
     body {
       font-family: 'Cormorant Garamond', Georgia, serif;
       color: var(--ink);
-      background: var(--cream);
+      background: #e9dfd2;
       overflow-x: hidden;
     }
 
@@ -32,121 +36,200 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 40;
+      z-index: 50;
     }
 
     .app {
       max-width: 480px;
       margin: 0 auto;
       background: var(--cream);
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 16px 50px rgba(34, 22, 18, 0.22);
+      position: relative;
     }
 
-    /* 1. Portada / Loading */
+    /* 1. Portada */
     .hero {
       min-height: 100vh;
-      padding: 24px 20px 36px;
+      padding: 0 18px 34px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      background:
-        radial-gradient(circle at top, #fffdf9, var(--cream) 70%);
-      position: relative;
       text-align: center;
+      background:
+        radial-gradient(circle at 50% 25%, #ffffff 0%, var(--cream) 72%);
+      position: relative;
     }
 
-    .boughs {
-      width: 100%;
-      font-size: 1.4rem;
-      letter-spacing: 0.25rem;
-      color: var(--forest);
-      border-bottom: 2px dashed rgba(142, 29, 44, 0.25);
-      padding-bottom: 10px;
+    .top-boughs {
+      width: calc(100% + 36px);
+      height: 112px;
+      display: block;
     }
 
     .star-hang {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: -8px;
+      margin-top: -54px;
+      z-index: 3;
     }
 
-    .cord { width: 2px; height: 42px; background: var(--gold); }
+    .cord {
+      width: 2px;
+      height: 36px;
+      background: linear-gradient(var(--gold), #b9872b);
+    }
 
-    .star-badge {
-      width: 104px;
-      height: 104px;
-      background: #f5cf6b;
-      clip-path: polygon(50% 0%, 62% 35%, 98% 35%, 69% 57%, 80% 92%, 50% 71%, 20% 92%, 31% 57%, 2% 35%, 38% 35%);
+    .star-wrap {
+      position: relative;
+      width: 128px;
+      height: 128px;
       display: grid;
       place-items: center;
+      filter: drop-shadow(0 10px 18px rgba(214, 166, 72, 0.35));
+      animation: sway 4s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .star-label {
+      position: relative;
+      z-index: 2;
       padding-top: 10px;
-      filter: drop-shadow(0 6px 12px rgba(212, 166, 74, 0.35));
-    }
-
-    .hero-date {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.5rem;
       color: var(--wine);
-      line-height: 1;
-      margin-top: 6px;
+      line-height: 0.95;
     }
 
-    .play-btn {
-      border: none;
-      background: var(--wine);
-      color: #fff;
-      font-family: inherit;
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
-      padding: 12px 24px;
-      border-radius: 999px;
+    .star-label strong {
+      display: block;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .star-label span {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.75rem;
+    }
+
+    .hero-sub {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--wine);
+      margin-top: 4px;
+    }
+
+    .hero-cats {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .music-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .play-ring-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 3px dashed var(--wine);
+      background: radial-gradient(circle, #fffdf9 55%, #f7e6e9 100%);
+      color: var(--wine);
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(142, 29, 44, 0.28);
-      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 0 10px 24px rgba(143, 29, 44, 0.2);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .play-btn:active { transform: scale(0.96); }
+    .play-ring-btn:active { transform: scale(0.94); }
+    .play-ring-btn.playing {
+      border-style: solid;
+      border-color: var(--forest);
+      background: radial-gradient(circle, #f5fbf6 55%, #dff0e3 100%);
+      color: var(--forest);
+    }
 
-    .loader-box { width: 100%; max-width: 340px; }
-    .icons-row { font-size: 1.5rem; margin-bottom: 6px; }
+    .play-ring-btn .tri { font-size: 1.65rem; line-height: 1; }
+    .play-ring-btn .lbl {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
 
-    .bar {
-      height: 16px;
+    .music-status {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--forest);
+    }
+
+    .loader-box {
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .loader-icons {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.45rem;
+      padding: 0 6px 6px;
+    }
+
+    .candy-bar {
+      height: 18px;
       border-radius: 999px;
-      border: 2px solid var(--wine);
+      border: 2.5px solid var(--wine);
       background: #fff;
       overflow: hidden;
+      padding: 2px;
     }
 
-    .bar-fill {
+    .candy-fill {
       height: 100%;
       width: 0%;
+      border-radius: 999px;
       background: repeating-linear-gradient(
-        45deg,
+        -55deg,
         var(--wine),
         var(--wine) 10px,
-        #f2d5d9 10px,
-        #f2d5d9 20px
+        #f8e4e8 10px,
+        #f8e4e8 20px
       );
-      transition: width 1.8s ease;
+      transition: width 1.9s ease;
+    }
+
+    .loading-text {
+      font-style: italic;
+      color: var(--wine);
+      margin-top: 6px;
+      font-size: 1.05rem;
     }
 
     .scroll-cue {
       display: inline-block;
-      margin-top: 14px;
-      color: var(--wine);
+      margin-top: 10px;
+      color: var(--forest);
       text-decoration: none;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
+      font-size: 0.95rem;
+      animation: bounceDown 1.8s ease-in-out infinite;
     }
 
-    /* 2. Árbol navideño */
+    /* 2. Escena del árbol */
     .tree-scene {
-      min-height: 92vh;
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 100%);
-      padding: 24px 18px 40px;
+      min-height: 96vh;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-bot) 100%);
+      padding: 0 16px 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -155,83 +238,136 @@
       position: relative;
     }
 
-    .garland {
-      width: 100%;
-      padding: 8px 0;
-      border-top: 4px dotted var(--forest);
-      color: var(--wine);
-      font-size: 1.1rem;
-      letter-spacing: 0.4rem;
+    .garland-top {
+      width: calc(100% + 32px);
+      height: 68px;
+      display: block;
     }
 
     .tree-title {
       font-family: 'Great Vibes', cursive;
-      font-size: 3.3rem;
+      font-size: 3.7rem;
       color: #fff;
-      text-shadow: 0 3px 14px rgba(31, 77, 43, 0.45);
-      line-height: 1.05;
+      text-shadow: 0 4px 16px rgba(26, 62, 36, 0.45);
+      line-height: 0.95;
+      margin-top: -6px;
     }
 
     .tree-title span {
       display: block;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      letter-spacing: 0.14em;
+      font-size: 1.55rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
+      margin-top: 4px;
     }
 
-    .tree-svg { width: 250px; height: 290px; }
-    .bulb { animation: blink 1.6s infinite alternate; }
-    .bulb:nth-child(even) { animation-delay: 0.7s; }
+    .tree-stage {
+      position: relative;
+      width: 310px;
+      height: 350px;
+      display: grid;
+      place-items: center;
+    }
+
+    .bulb { animation: blink 1.5s infinite alternate; }
+    .bulb:nth-child(even) { animation-delay: 0.65s; }
+
+    .cat-left {
+      position: absolute;
+      left: 16px;
+      bottom: 24px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
+    }
+
+    .cat-right {
+      position: absolute;
+      right: 14px;
+      bottom: 26px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
+    }
 
     /* 3. Carta */
     .letter-scene {
-      padding: 44px 20px;
-      background: linear-gradient(180deg, var(--sky-bot), var(--cream) 22%);
+      padding: 28px 18px 24px;
+      background: linear-gradient(180deg, var(--sky-bot) 0%, var(--cream) 20%);
     }
 
     .paper {
-      background: #fffdf9;
-      border: 2px solid rgba(212, 166, 74, 0.55);
-      border-radius: 14px;
-      padding: 28px 22px;
-      box-shadow: 0 14px 30px rgba(56, 39, 34, 0.1);
+      background: var(--paper);
+      border-radius: 16px;
+      padding: 28px 22px 24px;
+      border: 2px solid rgba(214, 166, 72, 0.55);
+      box-shadow: 0 16px 34px rgba(56, 38, 33, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stamps {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .stamp {
+      border: 2px dashed var(--wine);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--wine);
+      transform: rotate(-5deg);
+      border-radius: 4px;
+    }
+
+    .stamp.alt {
+      border-color: var(--forest);
+      color: var(--forest);
+      transform: rotate(6deg);
     }
 
     .paper h2 {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.6rem;
+      font-size: 2.9rem;
       color: var(--wine);
       text-align: center;
       font-weight: 400;
+      line-height: 1.05;
     }
 
     .from-line {
       text-align: center;
       color: var(--forest);
       font-weight: 700;
-      margin-bottom: 18px;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .letter-cat-banner {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
     }
 
     .letter-text {
-      font-size: 1.18rem;
-      line-height: 1.65;
+      font-size: 1.2rem;
+      line-height: 1.66;
       white-space: pre-line;
-      min-height: 240px;
+      min-height: 260px;
     }
 
     /* 4. Cupones */
     .coupons-scene {
-      padding: 16px 20px 56px;
+      padding: 16px 18px 56px;
       text-align: center;
     }
 
     .coupons-scene h3 {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.5rem;
+      font-size: 2.9rem;
       color: var(--wine);
       font-weight: 400;
-      margin-bottom: 6px;
     }
 
     .coupons-grid {
@@ -242,124 +378,229 @@
 
     .coupon {
       background: #fff;
-      border: 2px dashed var(--wine);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px 18px;
+      border: 2px dashed var(--wine);
       text-align: left;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(56, 38, 33, 0.07);
       transition: transform 0.2s ease, opacity 0.25s ease;
     }
 
     .coupon:nth-child(2) { border-color: var(--forest); }
     .coupon:nth-child(3) { border-color: var(--gold); }
+    .coupon:active { transform: scale(0.98); }
 
     .coupon small {
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #7a665f;
+      color: #7c6760;
       font-weight: 700;
     }
 
     .coupon strong {
       display: block;
-      font-size: 1.35rem;
-      color: var(--ink);
-      margin-top: 4px;
+      font-size: 1.32rem;
+      margin-top: 2px;
     }
 
     .coupon .status {
       display: inline-block;
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 0.92rem;
-      color: var(--wine);
       font-weight: 700;
+      color: var(--wine);
     }
 
     .coupon.used {
-      opacity: 0.65;
-      background: #f4efe8;
+      opacity: 0.62;
+      background: #f2ece4;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
     }
 
     @keyframes blink {
-      from { opacity: 0.4; }
+      from { opacity: 0.35; }
       to { opacity: 1; }
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
     }
   </style>
 </head>
 <body>
   <canvas id="snow"></canvas>
 
+  <!-- Plantilla reutilizable de gatito navideño -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="kitten-santa">
+        <!-- Cuerpo -->
+        <ellipse cx="40" cy="64" rx="18" ry="15" fill="#fff8f0" stroke="#c79f7b" stroke-width="2" />
+        <!-- Bufanda roja -->
+        <path d="M24,52 Q40,60 56,52 L54,60 Q40,67 26,60 Z" fill="#8f1d2c" />
+        <rect x="47" y="57" width="7" height="16" rx="3" fill="#8f1d2c" />
+        <!-- Cabeza -->
+        <circle cx="40" cy="39" r="17" fill="#fff8f0" stroke="#c79f7b" stroke-width="2" />
+        <!-- Orejas -->
+        <polygon points="25,30 22,14 35,24" fill="#fff8f0" stroke="#c79f7b" stroke-width="2" />
+        <polygon points="55,30 58,14 45,24" fill="#fff8f0" stroke="#c79f7b" stroke-width="2" />
+        <!-- Ojitos y nariz -->
+        <circle cx="34" cy="40" r="2.6" fill="#382621" />
+        <circle cx="46" cy="40" r="2.6" fill="#382621" />
+        <polygon points="40,43 37.5,46 42.5,46" fill="#e07a8a" />
+        <path d="M35,48 Q40,52 45,48" fill="none" stroke="#382621" stroke-width="1.6" stroke-linecap="round" />
+        <!-- Gorro de Santa -->
+        <path d="M24,31 Q37,6 59,20 L51,33 Z" fill="#8f1d2c" />
+        <rect x="23" y="27" width="34" height="7" rx="3.5" fill="#fff" stroke="#d9cbbd" stroke-width="1.2" />
+        <circle cx="59" cy="20" r="5" fill="#fff" stroke="#d9cbbd" stroke-width="1.2" />
+      </g>
+    </defs>
+  </svg>
+
   <div class="app">
+    <!-- PORTADA -->
     <section class="hero">
-      <div class="boughs">🌲 🎀 ❄️ 🎀 🌲</div>
+      <svg class="top-boughs" viewBox="0 0 480 112" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 Q120,76 240,18 Q360,76 480,0 L480,0 L0,0 Z" fill="#1f4d2b" />
+        <path d="M0,0 Q110,58 240,10 Q370,58 480,0" fill="none" stroke="#2f6b3e" stroke-width="12" />
+        <circle cx="72" cy="36" r="6" fill="#b91c2e" />
+        <circle cx="84" cy="42" r="5" fill="#b91c2e" />
+        <circle cx="240" cy="24" r="7" fill="#d6a648" />
+        <circle cx="396" cy="36" r="6" fill="#b91c2e" />
+        <circle cx="408" cy="42" r="5" fill="#b91c2e" />
+      </svg>
 
       <div class="star-hang">
         <div class="cord"></div>
-        <div class="star-badge"><strong>24 Dic</strong></div>
-        <div class="hero-date">de Diciembre</div>
+        <div class="star-wrap">
+          <svg viewBox="0 0 128 128" style="position:absolute;inset:0;width:100%;height:100%">
+            <polygon points="64,4 81,41 122,45 91,72 100,113 64,92 28,113 37,72 6,45 47,41" fill="#f7d574" stroke="#d6a648" stroke-width="3" />
+          </svg>
+          <div class="star-label">
+            <strong>24</strong>
+            <span>de Diciembre</span>
+          </div>
+        </div>
+        <div class="hero-sub">Para Joseph</div>
       </div>
 
-      <button class="play-btn" id="musicBtn" type="button">▶ PLAY THE MUSIC</button>
+      <div class="hero-cats">
+        <svg width="76" height="80" viewBox="0 0 80 82"><use href="#kitten-santa" /></svg>
+        <div class="music-cluster">
+          <button class="play-ring-btn" id="musicBtn" type="button" aria-label="Reproducir o pausar música navideña">
+            <span class="tri" id="musicIcon">▶</span>
+            <span class="lbl" id="musicLabel">PLAY MUSIC</span>
+          </button>
+          <span class="music-status" id="musicStatus">Toca para escuchar campanitas</span>
+        </div>
+        <svg width="76" height="80" viewBox="0 0 80 82" style="transform:scaleX(-1)"><use href="#kitten-santa" /></svg>
+      </div>
 
       <div class="loader-box">
-        <div class="icons-row">🏠 🎀 🎄 🍬 ☕</div>
-        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+        <div class="loader-icons">
+          <span>🐱</span><span>🎄</span><span>🎁</span><span>☕</span><span>✨</span>
+        </div>
+        <div class="candy-bar"><div class="candy-fill" id="barFill"></div></div>
+        <div class="loading-text">loading...</div>
         <a class="scroll-cue" href="#arbol">↓ DESLIZA PARA ABRIR ↓</a>
       </div>
     </section>
 
+    <!-- ÁRBOL NAVIDEÑO -->
     <section class="tree-scene" id="arbol">
-      <div class="garland">♥ ♥ ♥ ♥ ♥ ♥</div>
+      <svg class="garland-top" viewBox="0 0 480 68" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,14 Q120,62 240,16 Q360,62 480,14" fill="none" stroke="#1f4d2b" stroke-width="10" stroke-dasharray="14 6" />
+        <circle cx="80" cy="36" r="6" fill="#e63946" />
+        <circle cx="160" cy="40" r="6" fill="#ffd166" />
+        <circle cx="240" cy="22" r="6" fill="#fff" />
+        <circle cx="320" cy="40" r="6" fill="#e63946" />
+        <circle cx="400" cy="36" r="6" fill="#ffd166" />
+      </svg>
+
       <h1 class="tree-title">Feliz Navidad<span>Joseph</span></h1>
 
-      <svg class="tree-svg" viewBox="0 0 200 240" aria-label="Árbol navideño">
-        <rect x="86" y="198" width="28" height="32" rx="4" fill="#6d4329" />
-        <polygon points="100,26 42,102 158,102" fill="#276336" />
-        <polygon points="100,66 28,150 172,150" fill="#1f4d2b" />
-        <polygon points="100,112 16,202 184,202" fill="#173b21" />
-        <polygon points="100,6 107,22 125,24 111,35 115,52 100,43 85,52 89,35 75,24 93,22" fill="#f7d36b" />
-        <circle class="bulb" cx="100" cy="76" r="6" fill="#ffdf73" />
-        <circle class="bulb" cx="76" cy="118" r="6" fill="#e63946" />
-        <circle class="bulb" cx="126" cy="124" r="6" fill="#fff" />
-        <circle class="bulb" cx="62" cy="168" r="7" fill="#ffdf73" />
-        <circle class="bulb" cx="105" cy="160" r="7" fill="#e63946" />
-        <circle class="bulb" cx="144" cy="176" r="7" fill="#fff" />
-      </svg>
+      <div class="tree-stage">
+        <svg viewBox="0 0 260 320" style="width:255px;height:315px" aria-label="Árbol navideño">
+          <rect x="114" y="266" width="32" height="40" rx="5" fill="#6d4329" />
+          <polygon points="130,36 62,130 198,130" fill="#2f6b3e" />
+          <polygon points="130,84 44,192 216,192" fill="#235730" />
+          <polygon points="130,142 26,270 234,270" fill="#183f22" />
+          <polygon points="130,6 139,28 163,30 145,45 150,68 130,56 110,68 115,45 97,30 121,28" fill="#ffd66b" stroke="#d6a648" stroke-width="2" />
+          <circle class="bulb" cx="130" cy="96" r="7" fill="#fff099" />
+          <circle class="bulb" cx="98" cy="148" r="7" fill="#ff5964" />
+          <circle class="bulb" cx="164" cy="154" r="7" fill="#ffffff" />
+          <circle class="bulb" cx="76" cy="212" r="8" fill="#ffd66b" />
+          <circle class="bulb" cx="132" cy="204" r="8" fill="#ff5964" />
+          <circle class="bulb" cx="186" cy="222" r="8" fill="#ffffff" />
+        </svg>
+
+        <svg class="cat-left" width="84" height="88" viewBox="0 0 80 82"><use href="#kitten-santa" /></svg>
+        <svg class="cat-right" width="84" height="88" viewBox="0 0 80 82" style="transform:scaleX(-1)"><use href="#kitten-santa" /></svg>
+      </div>
     </section>
 
+    <!-- CARTA -->
     <section class="letter-scene">
       <article class="paper">
+        <div class="stamps">
+          <span class="stamp">NAVIDAD 2026</span>
+          <span class="stamp alt">CORREO ✦</span>
+        </div>
         <h2>Una Carta Para ti</h2>
         <div class="from-line">De: Arianna</div>
+
+        <div class="letter-cat-banner">
+          <svg width="86" height="88" viewBox="0 0 80 82"><use href="#kitten-santa" /></svg>
+        </div>
+
         <p class="letter-text" id="typewriter"></p>
       </article>
     </section>
 
+    <!-- CUPONES -->
     <section class="coupons-scene">
       <h3>¡Cupones Navideños!</h3>
       <p>Toca cualquiera para marcarlo como canjeado.</p>
       <div class="coupons-grid">
         <div class="coupon" data-coupon>
-          <small>Cupón válido para:</small>
-          <strong>Ver una película juntos</strong>
-          <span class="status">Tocar para canjear</span>
+          <div>
+            <small>Cupón válido para:</small>
+            <strong>Maratón de pelis con mantita</strong>
+            <span class="status">Tocar para canjear</span>
+          </div>
+          <svg width="64" height="66" viewBox="0 0 80 82"><use href="#kitten-santa" /></svg>
         </div>
         <div class="coupon" data-coupon>
-          <small>Cupón válido para:</small>
-          <strong>Un abrazo largo cuando nos veamos</strong>
-          <span class="status">Tocar para canjear</span>
+          <div>
+            <small>Cupón válido para:</small>
+            <strong>Un abrazo eterno al vernos</strong>
+            <span class="status">Tocar para canjear</span>
+          </div>
+          <svg width="64" height="66" viewBox="0 0 80 82" style="transform:scaleX(-1)"><use href="#kitten-santa" /></svg>
         </div>
         <div class="coupon" data-coupon>
-          <small>Cupón válido para:</small>
-          <strong>Elegir el plan de nuestra próxima salida</strong>
-          <span class="status">Tocar para canjear</span>
+          <div>
+            <small>Cupón válido para:</small>
+            <strong>Café, dulce y plan a tu elección</strong>
+            <span class="status">Tocar para canjear</span>
+          </div>
+          <svg width="64" height="66" viewBox="0 0 80 82"><use href="#kitten-santa" /></svg>
         </div>
       </div>
     </section>
   </div>
 
   <script>
-    // Barra de carga inicial
     requestAnimationFrame(() => {
       document.getElementById('barFill').style.width = '100%';
     });
@@ -372,23 +613,25 @@
     function initSnow() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      flakes = Array.from({ length: 55 }, () => ({
+      flakes = Array.from({ length: 65 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2.5 + 1,
-        v: Math.random() * 0.9 + 0.4
+        r: Math.random() * 2.8 + 1,
+        v: Math.random() * 0.95 + 0.35,
+        d: Math.random() * 0.6 - 0.3
       }));
     }
 
     function tickSnow() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
       for (const f of flakes) {
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
         f.y += f.v;
-        if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+        f.x += f.d;
+        if (f.y > canvas.height) { f.y = -6; f.x = Math.random() * canvas.width; }
       }
       requestAnimationFrame(tickSnow);
     }
@@ -397,11 +640,11 @@
     tickSnow();
     window.addEventListener('resize', initSnow);
 
-    // Carta con efecto máquina de escribir al llegar
+    // Carta máquina de escribir
     const message = `Mi vida:
-Dicen que la Navidad es tiempo de compartir con las personas que más queremos, y aunque hoy nos separen las vueltas del día, mi corazón sabe dónde le gusta estar.
+Dicen que la Navidad es tiempo de compartir con las personas que más queremos, y aunque hoy nos separen las vueltas del día, mi corazón sabe exactamente dónde le gusta estar.
 
-Gracias por tu calma, por tus palabras y por hacer que cada conversación contigo se sienta especial. Ojalá sigamos sumando Navidades, risas y planes que nos ilusionen.
+Gracias por tu calma, por tus palabras y por hacer que cada conversación contigo se sienta especial. Ojalá sigamos sumando Navidades, risas de gatitos y planes que nos ilusionen.
 
 Feliz Navidad, Joseph.
 Con todo mi cariño,
@@ -409,21 +652,19 @@ Arianna.`;
 
     const target = document.getElementById('typewriter');
     let started = false;
-
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting && !started) {
         started = true;
         let i = 0;
-        const timer = setInterval(() => {
+        const t = setInterval(() => {
           target.textContent += message[i++];
-          if (i >= message.length) clearInterval(timer);
-        }, 24);
+          if (i >= message.length) clearInterval(t);
+        }, 22);
       }
-    }, { threshold: 0.25 });
-
+    }, { threshold: 0.2 });
     observer.observe(target);
 
-    // Cupones interactivos
+    // Cupones
     document.querySelectorAll('[data-coupon]').forEach((el) => {
       el.addEventListener('click', () => {
         el.classList.toggle('used');
@@ -433,37 +674,78 @@ Arianna.`;
       });
     });
 
-    // Música suave (Web Audio)
+    // Música navideña con campanitas (resumen inmediato en el click)
     const musicBtn = document.getElementById('musicBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+    const musicStatus = document.getElementById('musicStatus');
+
     let audioCtx = null;
     let playing = false;
     let timer = null;
     let idx = 0;
-    const notes = [392, 440, 392, 329.63, 392, 440, 392, 329.63, 587.33, 587.33, 493.88, 523.25];
 
-    function playStep() {
-      if (!playing || !audioCtx) return;
+    const chimes = [
+      [659.25, 0.35], [659.25, 0.35], [659.25, 0.7],
+      [659.25, 0.35], [659.25, 0.35], [659.25, 0.7],
+      [659.25, 0.35], [783.99, 0.35], [523.25, 0.45], [587.33, 0.25], [659.25, 0.9]
+    ];
+
+    function chimeNote(freq, dur) {
+      if (!audioCtx || !playing) return;
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
+      const over = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.value = notes[idx % notes.length];
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+
+      osc.type = 'sine';
+      over.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      over.frequency.setValueAtTime(freq * 2, now);
+
+      const overGain = audioCtx.createGain();
+      overGain.gain.setValueAtTime(0.04, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 1.6);
+
       osc.connect(gain);
+      over.connect(overGain);
+      overGain.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.7);
-      idx++;
-      timer = setTimeout(playStep, 520);
+
+      osc.start(now);
+      over.start(now);
+      osc.stop(now + dur * 1.7);
+      over.stop(now + dur * 1.7);
     }
 
-    musicBtn.addEventListener('click', () => {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+    function stepMusic() {
+      if (!playing) return;
+      const [freq, dur] = chimes[idx % chimes.length];
+      chimeNote(freq, dur);
+      idx++;
+      timer = setTimeout(stepMusic, dur * 850);
+    }
+
+    musicBtn.addEventListener('click', async () => {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+      }
+
       playing = !playing;
-      musicBtn.textContent = playing ? '❚❚ PAUSE MUSIC' : '▶ PLAY THE MUSIC';
-      if (playing) playStep();
-      else clearTimeout(timer);
+      musicBtn.classList.toggle('playing', playing);
+      musicIcon.textContent = playing ? '❚❚' : '▶';
+      musicLabel.textContent = playing ? 'PAUSE' : 'PLAY MUSIC';
+      musicStatus.textContent = playing ? 'Sonando campanitas navideñas ♪' : 'Pausado';
+
+      clearTimeout(timer);
+      if (playing) {
+        stepMusic();
+      }
     });
   </script>
 </body>
